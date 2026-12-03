@@ -1,0 +1,519 @@
+% Standalone technical proofs for the Systems & Control Letters manuscript.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Supplementary proofs for coordinate dependence in nonlinear L2 attenuation}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\gain}{c_*}
+\newcommand{\diff}{\mathrm{d}}
+
+\title{Supplementary proofs for\\
+Coordinate dependence of a radial prediction for nonlinear \(L^2\) attenuation}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Setting and coordinate change}\label{sec:setting}
+
+Consider \(\dot x=f(x)+g(x)u+p(x)w\) on \(\R^n\), with scalar \(u,w\).
+The state feedback is a continuous \(k\) with \(k(0)=0\). An admissible
+feedback admits a global forward solution for every initial state and
+every \(w\in L^2_{\mathrm{loc}}([0,\infty))\).
+A solution is locally absolutely continuous and satisfies the equation
+almost everywhere. The undisturbed origin is Lyapunov stable and all
+undisturbed solutions converge to it. A nonnegative squared bound \(c\) is
+feasible if an admissible feedback satisfies
+\begin{equation}\label{eq:gain}
+ \int_0^T |u(t)|^2\,\diff t
+ \le c\int_0^T |w(t)|^2\,\diff t
+ \qquad(T\ge0)
+\end{equation}
+on every solution from zero. The infimum of feasible bounds is \(\gain\).
+For a nonempty feasible set, taking the infimum of positive bounds gives
+the same result: if zero is feasible, the same feedback admits all
+positive bounds. Since the square is continuous and increasing on the
+nonnegative half-line, \(\gain\) is the square of the infimum of the
+positive gain levels \(\gamma\) in \cite[Eq.~(1)]{MLBReport}.
+
+For each single-input system, the stabilization value at \(x_0\) is the
+infimum of \(\tfrac12\int_0^\infty |u(t)|^2\,\diff t\) over globally
+stabilizing feedbacks and their trajectories from \(x_0\). The arguments
+below bound the cost of every stabilizing trajectory and give smooth
+feedbacks that attain the lower bound at every initial state. These
+values therefore also agree with a definition using the worst cost of a
+feedback over its trajectories. The half-energy convention matches the
+Hamilton--Jacobi equations (16) and (17) in \cite{MLBReport}. A common
+factor of two leaves both the ratio of values and the ratio of radial
+derivatives invariant.
+
+Let \(\Phi\) be a smooth diffeomorphism of \(\R^n\) fixing zero. Pull back
+the three fields by \(x=\Phi(z)\), so the right-hand side in \(z\) is
+\[
+ D\Phi(z)^{-1}\bigl(f(\Phi(z))+g(\Phi(z))u+p(\Phi(z))w\bigr).
+\]
+On each finite interval an absolutely continuous trajectory has compact
+range. A smooth coordinate map has bounded derivative on a closed ball
+containing that range and is Lipschitz on that ball. The map and its
+inverse therefore carry locally absolutely continuous trajectories to
+locally absolutely continuous trajectories. The chain rule almost
+everywhere gives inverse correspondences of solutions, with unchanged
+input and output. The choice \(k_z=k_x\circ\Phi\) is a bijection between
+feedbacks. The solution correspondence preserves existence, uniqueness
+when present, and the gain estimates on every solution. Lyapunov
+stability transfers by the homeomorphism of neighborhoods of zero, and
+attraction transfers by continuity of both maps at zero. The same
+argument with the drift negated transfers antistability. All
+single-input costs coincide on corresponding trajectories, hence their
+infima pull back. Thus \(V_c=U_c\circ\Phi,\ V_d=U_d\circ\Phi\), where
+\(U_c,U_d\) are the original values. The Hamilton--Jacobi equations, when
+used, transform by the same chain rule.
+
+\section{Coordinate dependence of the radial prediction}\label{sec:coordinate}
+
+Write
+\[
+ {\cal R}(U_c,U_d)=
+ \sup_{x\ne0}\frac{DU_c(x)[x]}{DU_d(x)[x]}
+\]
+where the denominator is defined and nonzero at every nonzero state.
+For a positive definite \(U_d\), that nonvanishing condition implies
+positivity. On each open ray the derivative of \(U_d(tx)\) has a
+constant nonzero sign for \(t>0\), and the value tends to zero as
+\(t\downarrow0\) and is positive for \(t>0\).
+The quotient of \cite[Eq.~(34), p.~2565]{MLBReport} in the \(z\)-coordinates
+uses \(D\Phi(z)z\) as the derivative direction at \(\Phi(z)\).
+
+\begin{theorem}[Ray preservation]\label{thm:rays}
+For a smooth diffeomorphism \(\Phi\) fixing zero, the following are
+equivalent.
+\begin{enumerate}
+ \item Every pair of differentiable functions has the same pointwise
+ radial quotient at corresponding nonzero states whenever both
+ denominators are nonzero.
+ \item \(D\Phi(z)z\) is a positive multiple of \(\Phi(z)\) for \(z\ne0\).
+ \item \(\Phi\) maps each open ray from zero onto an open ray from zero.
+\end{enumerate}
+In this case the multiplier representation
+\(\Phi(z)=a(z)D\Phi(0)z\), \(a(z)>0\), holds off zero, and every
+well-defined radial supremum is preserved.
+\end{theorem}
+
+\begin{proof}
+Put \(x=\Phi(z)\) and \(v=D\Phi(z)z\). The transformed radial quotient is
+\(DU_c(x)[v]/DU_d(x)[v]\). A nonzero scalar multiplying the direction
+cancels in the quotient. If \(x\) and \(v\) are linearly independent,
+choose covectors \(\ell,m\) with \(\ell(x)=\ell(v)=1\),
+\(m(x)=0\), and \(m(v)=1\). The linear functions \(m,\ell\) give
+unequal quotients with both denominators nonzero. Thus (1) forces
+collinearity at every nonzero state.
+
+For any nonzero \(z\), write \(h(t)=\Phi(tz)\), \(t>0\).
+Collinearity implies \(h'(t)=D\Phi(tz)z\) is parallel to \(h(t)\).
+Since \(h\) is nonvanishing, the derivative of \(h(t)/\|h(t)\|\)
+is zero, and the direction is constant. Both \(h'(t)\) and \(h(t)\)
+are nonzero, so \(\|h(t)\|\) has nonzero derivative. Its derivative
+is positive because it has continuous sign on \((0,\infty)\) and
+\(\|h(t)\|\to0\) as \(t\downarrow0\). Moreover
+\(\|h(t)\|\to\infty\) as \(t\to\infty\), since the preimage of any
+closed ball under the homeomorphism is compact. The image is therefore
+the entire ray. The constant unit direction is that of \(D\Phi(0)z\)
+by differentiability at zero, proving the stated representation.
+Conversely, mapping rays into rays forces the same collinearity, hence
+the derivative multiplier is positive by the preceding argument.
+Finally the bijection of punctured state spaces preserves the
+supremum of a pointwise invariant quotient.
+\end{proof}
+
+\begin{theorem}[Local manipulation and rigidity]\label{thm:shear}
+Let \(U_c,U_d\) be smooth and \(DU_d(x)[x]>0\) for every \(x\ne0\).
+If \(DU_c\) vanishes on \(\ker DU_d\) throughout \(\R^n\setminus\{0\}\),
+the radial prediction is preserved by every origin-fixing smooth
+diffeomorphism for which the transformed denominator is nonzero.
+Otherwise let \(b\ne0\) and \(\xi\in\ker DU_d(b)\) satisfy
+\(DU_c(b)[\xi]>0\). In any neighborhood of \(b\) there is a smooth
+one-parameter family \(\Phi_t\), supported in a common compact subset
+of that neighborhood disjoint from zero. Each \(\Phi_t\) fixes \(b\)
+and preserves \(U_d\). The corresponding radial quotient at \(b\) is
+\begin{equation}\label{eq:affine}
+ \frac{D(U_c\circ\Phi_t)(b)[b]}{D(U_d\circ\Phi_t)(b)[b]}
+ =\frac{DU_c(b)[b]}{DU_d(b)[b]}+t\,DU_c(b)[\xi].
+\end{equation}
+If the original radial supremum is finite, each finite value at least
+as large as that supremum is realized by some \(\Phi_t\), \(t\ge0\).
+For genuine stabilization values the feasible squared bounds stay
+fixed throughout this family.
+\end{theorem}
+
+\begin{proof}
+A nonzero covector and any covector vanishing on its kernel are
+proportional. In the first case write \(DU_c(x)=q(x)DU_d(x)\)
+off zero, so the quotient in any direction with nonzero denominator is
+\(q(x)\). A change of variables reindexes this function on the
+punctured state space.
+
+For the other case choose a smooth bump \(\chi\) supported in a
+compact neighborhood of \(b\) within the given neighborhood and away
+from zero, with \(\chi(b)=1\). Let \(q=\nabla U_d(b)\) and
+\[
+ K=\frac{\xi q^\top-q\xi^\top}{\|q\|^2},\qquad
+ X(x)=\chi(x)\bigl(U_d(x)-U_d(b)\bigr)K\nabla U_d(x).
+\]
+Here \(q\ne0\), \(K^\top=-K\), \(Kq=\xi\), and
+\(DU_d(x)[X(x)]=0\) for every \(x\). The compactly supported
+smooth field \(X\) has bounded derivative, so its flow \(\Phi_t\)
+exists for all real \(t\), is smooth, and has inverse \(\Phi_{-t}\).
+Every point outside the support stays fixed. Also \(X(b)=0\),
+so \(\Phi_t(b)=b\). Differentiating the flow in the initial state
+at \(b\) gives
+\[
+ DX(b)[v]=DU_d(b)[v]\,\xi,\qquad
+ D\Phi_t(b)=\exp(tDX(b))=I+tDX(b).
+\]
+The final equality uses \(DX(b)^2=0\) from \(DU_d(b)[\xi]=0\).
+The flow preserves \(U_d\) everywhere. Substitution in the chain
+rule yields \eqref{eq:affine}, with the original positive denominator.
+
+Choose a compact set \(C\) away from zero with the support of \(X\)
+in its interior. Outside \(C\), the quotient is unchanged. On \(C\),
+the denominator is the original continuous positive function, bounded
+away from zero, and the quotient is continuous in \((x,t)\). Its
+maximum on \(C\) is continuous in \(t\) by uniform continuity on
+each compact time interval. Its maximum with the unchanged supremum
+off \(C\) is the new radial supremum. This is finite for each \(t\)
+if the original supremum is finite. It starts at the original
+supremum and is unbounded above by \eqref{eq:affine}. The intermediate
+value theorem gives each higher finite supremum. The feasible-set
+claim follows from the solution correspondence of Section~\ref{sec:setting}.
+\end{proof}
+
+\begin{corollary}[A planar test using genuine values]\label{cor:orthogonal}
+Among smooth radius-preserving maps of the plane that are global
+diffeomorphisms, the maps that preserve the radial supremum for every
+rotation of the seed in Section~\ref{sec:seed} are exactly the
+orthogonal linear maps.
+\end{corollary}
+
+\begin{proof}
+An orthogonal linear map preserves the supremum by
+Theorem~\ref{thm:rays}. For the converse, a radius-preserving
+ray-preserving smooth map is linear and orthogonal by the multiplier
+representation and differentiation at zero. Hence for any other
+radius-preserving map there is a point \(z\ne0\) at which
+\(v=D\Phi(z)z=x+T\), \(x=\Phi(z)\), and \(T\ne0\) is orthogonal
+to \(x\). Orthogonality follows by differentiating
+\(\|\Phi(z)\|^2=\|z\|^2\). A rotation of the seed can give the values
+\[
+ U_d(x)=3\|x\|^2,\qquad
+ U_c(x)=3\left(\tfrac14\|x\|^2+\tfrac34(e^\top x)^2\right)
+\]
+for any unit vector \(e\). Their original radial supremum is \(1\).
+Take \(a=x/\|x\|\), \(b=T/\|T\|\), and
+\(e=(a+\varepsilon b)/\sqrt{1+\varepsilon^2}\) with
+\(0<\varepsilon<\|T\|/\|x\|\). Then
+\[
+ \frac{(e^\top x)(e^\top v)}{\|x\|^2}
+ =\frac{1+\varepsilon\|T\|/\|x\|}{1+\varepsilon^2}>1.
+\]
+Since \(x^\top v=\|x\|^2\), the transformed quotient at \(z\) is
+\(\tfrac14+\tfrac34(e^\top x)(e^\top v)/\|x\|^2>1\).
+The disturbance value stays radial with a positive denominator
+at all nonzero points. Both values arise from the rotated system,
+since the rotation itself conjugates the dynamics and feedbacks.
+\end{proof}
+
+\section{Exact gain and the feedback near its infimum}\label{sec:exact}
+
+Consider the linear coordinates
+\(\dot x=Ax+Bu+Gw\), with \(B,G\in\R^n\) and \(-A\) Hurwitz.
+For a channel \(H=B,G\) set
+\begin{equation}\label{eq:gramian}
+ L_H=\int_0^\infty e^{-At}HH^\top e^{-A^\top t}\,\diff t,
+ \qquad AL_H+L_HA^\top=HH^\top .
+\end{equation}
+The identity follows by integration of the derivative of the
+integrand. The boundary at infinity is zero because \(-A\) is Hurwitz.
+The matrix \(L_H\) is positive semidefinite. Its quadratic form in
+direction \(e\) vanishes exactly when
+\(H^\top e^{-A^\top t}e=0\) for all \(t\ge0\), by continuity of the
+kernel. Differentiation at zero, or the exponential series with
+Cayley--Hamilton, gives the usual controllability test for \(L_H>0\).
+
+\begin{theorem}[Exact feasible set]\label{thm:exact}
+If \(L_B\) is singular, no globally stabilizing feedback is admissible.
+If \(L_B>0\) and \(G=0\), every nonnegative squared bound is feasible.
+For \(L_B>0\) and \(G\ne0\) let
+\begin{equation}\label{eq:q}
+ q=\lambda_{\max}\!\left(L_B^{-1/2}L_G L_B^{-1/2}\right)>0 .
+\end{equation}
+The set of feasible squared bounds is exactly \((q,\infty)\), even
+when continuous feedbacks are admitted without uniqueness under the
+semantics of Section~\ref{sec:setting}. For \(L_G>0\), any smooth
+origin-fixing conjugate has the intrinsic formula
+\begin{equation}\label{eq:intrinsic}
+ \gain=q=\max_{z\ne0}\frac{V_c(z)}{V_d(z)},
+\end{equation}
+where the values are the actual stabilization costs.
+\end{theorem}
+
+\begin{proof}
+If \(L_B\) is singular, take a nonzero \(e\in\ker L_B\). Along
+any undisturbed trajectory the derivative of
+\(e^\top e^{-At}x(t)\) is \(e^\top e^{-At}B u(t)=0\) almost
+everywhere. With initial condition \(e\) this constant is positive,
+contradicting convergence to zero. In the case \(L_B>0\) and \(G=0\),
+the control \(u=-B^\top L_B^{-1}x\) has closed-loop matrix
+\(-L_B A^\top L_B^{-1}\), which is Hurwitz. The zero-state
+trajectory stays at zero for every \(w\).
+
+Suppose \(L_B>0\) and \(G\ne0\). Given \(c>q\), let
+\(P_c=(L_B-L_G/c)^{-1}\), a positive definite matrix, and choose
+\(u=-B^\top P_c x\). By \eqref{eq:gramian},
+\[
+ P_c A+A^\top P_c=P_cBB^\top P_c-P_cGG^\top P_c/c.
+\]
+For \(W(x)=x^\top P_c x\) this gives
+\begin{equation}\label{eq:dissipation}
+ \dot W+u^2-cw^2=-c\bigl(w-G^\top P_c x/c\bigr)^2.
+\end{equation}
+For \(M=A-BB^\top P_c\), the associated Lyapunov identity is
+\[
+ M^\top P_c+P_cM=-P_cBB^\top P_c-P_cGG^\top P_c/c .
+\]
+If \(Mv=\lambda v\) for \(v\ne0\) complex and
+\(\operatorname{Re}\lambda\ge0\), evaluating the identity on \(v\)
+forces \(\operatorname{Re}\lambda=0\) and \(B^\top P_cv=0\).
+Then \(Av=Mv=\lambda v\), contrary to the spectrum of \(A\).
+Thus \(M\) is Hurwitz. For every locally square-integrable \(w\), the
+unique global trajectory is
+\[
+ x(t)=e^{Mt}\left(x_0+\int_0^t e^{-Ms}G w(s)\,\diff s\right).
+\]
+The integral has a locally absolutely continuous primitive, since
+on each compact interval \(L^2\) implies \(L^1\). Multiplying any
+solution by \(e^{-Mt}\) gives the same primitive and proves
+uniqueness. Exponential stability holds at \(w=0\). Integrating
+\eqref{eq:dissipation} from zero proves \eqref{eq:gain}, since
+\(W(x(T))\ge0\).
+
+For the converse let \(c\) be feasible and fix a direction \(e\).
+Define \(b(t)=e^\top e^{-At}B,\ d(t)=e^\top e^{-At}G\) and
+\(I_B=\|b\|_2^2,\ I_G=\|d\|_2^2\), with the norms over
+\([0,\infty)\). By \eqref{eq:gramian}, \(I_H=e^\top L_H e\)
+for \(H=B,G\). Use the disturbance \(w_T=\eta_T d\), where
+\(\eta_T\) is a smooth cutoff between zero and one, equal to one
+on \([0,T]\) and zero after \(T+1\). A corresponding global
+trajectory from zero satisfies \(x_T(t)\to0\) because its tail
+is undisturbed. Also \(\|u_T\|_2^2\le c\|w_T\|_2^2\) by
+\eqref{eq:gain} and monotone convergence. The integrating factor
+identity yields
+\begin{equation}\label{eq:moment}
+ \langle b,u_T\rangle=-\langle d,w_T\rangle .
+\end{equation}
+Indeed \(e^\top e^{-At}x_T(t)\) vanishes at both boundaries.
+Both products on the right-hand side of the differentiated identity
+are integrable by Cauchy--Schwarz. Applying Cauchy--Schwarz to
+\eqref{eq:moment} and letting \(T\to\infty\) gives
+\(I_G^2\le c I_B I_G\). For \(I_G>0\) this implies \(I_G\le cI_B\),
+which also holds when \(I_G=0\). Taking the maximum of the
+generalized Rayleigh quotient gives \(c\ge q\).
+
+Write \(L=qL_B-L_G\), positive semidefinite and singular.
+There is an \(e\in\ker L\) with \(B^\top e\ne0\).
+To see this, suppose \(B^\top\) vanishes on \(\ker L\).
+The equality \(AL+LA^\top=qBB^\top-GG^\top\) evaluated
+quadratically shows that \(G^\top\) also vanishes there. Applied
+as a vector equality to \(e\in\ker L\), it then gives
+\(L A^\top e=0\). Thus \(\ker L\) would be a nonzero invariant
+subspace of \(A^\top\) annihilated by \(B^\top\), contradicting
+\(L_B>0\) by \eqref{eq:gramian}. Fix the resulting \(e\), so that
+\(I_G=q I_B>0\) and \(b(0)\ne0\).
+
+Take any global solution from zero for the uncut tail \(w=d\), with
+control \(u\). For each \(S>0\) and \(T\ge S\), retain this
+solution up to \(S\) and concatenate it with a global solution
+for the cutoff input shifted to \(S\), starting at the reached
+state. Existence at that state follows from admissibility.
+The concatenation is locally absolutely continuous and obeys
+the cutoff equation almost everywhere, since \(w_T=d\) on
+\([0,S]\). Its control \(u_T\) agrees with \(u\) up to \(S\).
+Equation \eqref{eq:moment} and the gain bound therefore give
+\[
+ \int_0^S |u+qb|^2\,\diff t
+ \le \|u_T+qb\|_2^2
+ \le c\|w_T\|_2^2-2q\langle d,w_T\rangle+q^2 I_B .
+\]
+Dominated convergence as \(T\to\infty\) gives, for every \(S\),
+\begin{equation}\label{eq:error}
+ \int_0^S |u(t)+q b(t)|^2\,\diff t \le (c-q)I_G .
+\end{equation}
+If \(c=q\), continuity gives \(u(0)=-q b(0)\ne0\), in
+contradiction with \(k(0)=0\). This proves the open endpoint
+without assuming uniqueness.
+
+Finally, if \(H=B,G\) has \(L_H>0\), set
+\(P_H=L_H^{-1}\) and \(U_H(x)=x^\top P_H x/2\).
+For the isolated channel \(\dot x=Ax+Hv\), equation
+\eqref{eq:gramian} gives
+\[
+ \dot U_H+\tfrac12 v^2=\tfrac12(v+H^\top P_Hx)^2 .
+\]
+Integrating along any stabilizing trajectory gives the lower bound
+\(U_H(x_0)\), using convergence of the state and treating infinite
+energy as infinite cost. The feedback \(v=-H^\top P_H x\) makes
+the square vanish and has Hurwitz matrix \(-L_H A^\top L_H^{-1}\).
+It therefore attains the minimum and verifies the stationary HJB
+equation. For \(L_G>0\), the smallest \(c>0\) satisfying
+\(L_G\preceq c L_B\) is \(q\). By inversion of positive definite
+matrices this is the smallest \(c>0\) with
+\(P_B\preceq c P_G\), which equals the maximum ratio \(U_B/U_G\).
+Both values pull back by Section~\ref{sec:setting}, preserving
+their ratio and the feasible gain set.
+\end{proof}
+
+\begin{theorem}[Sharp growth near the optimal bound]\label{thm:rate}
+Assume \(L_B>0\), \(G\ne0\), and let \(q\) be given by
+\eqref{eq:q}. No family of continuous feedbacks with feasible
+bounds decreasing to \(q\) is equicontinuous at zero. For each
+fixed radius \(r>0\), the least possible size of
+\[
+ {\cal L}_r(k)=\sup_{0<\|x\|\le r}\frac{|k(x)|}{\|x\|}
+\]
+among feedbacks achieving \(c\) is of order \((c-q)^{-1}\) as
+\(c\downarrow q\). Both conclusions hold for each fixed smooth
+origin-fixing conjugate.
+\end{theorem}
+
+\begin{proof}
+Take the direction defining \eqref{eq:error}, and write
+\(\beta=q|b(0)|>0\). Fix \(\bar c>q\) and choose \(T_0>0\)
+so that \(q|b(t)|\ge\beta/2\) on \([0,T_0]\).
+For \(q<c\le\bar c\), along every uncut trajectory from zero,
+variation of constants with \(A\) and the finite-horizon bound give
+\begin{align*}
+ \|x(t)\| &\le
+ \sup_{0\le s\le T_0}\|e^{As}\|
+ \left(\|B\|\int_0^t |u(s)|\,\diff s+
+       \|G\|\int_0^t |d(s)|\,\diff s\right)\\
+ &\le C t,\quad
+ C=\sup_{0\le s\le T_0}\|e^{As}\|
+   \sup_{0\le s\le T_0}|d(s)|\,(\|B\|\sqrt{\bar c}+\|G\|).
+\end{align*}
+The second inequality uses
+\(\int_0^t |u|\le\sqrt{t}\sqrt{c}\,\|d\|_{L^2(0,t)}\).
+Here \(C>0\), since \(b(0)\ne0\) and
+\(q b(0)^2=d(0)^2\), the quadratic Gramian identity evaluated on
+the chosen \(e\in\ker L\).
+
+If the feedbacks were equicontinuous at zero, a common ball of
+radius \(\delta>0\) would have \(|k(x)|\le\beta/4\) for all those
+feedbacks. On the interval of length \(\min(T_0,\delta/C)>0\),
+\(|u+qb|\ge\beta/4\) follows. This contradicts \eqref{eq:error}
+as the bounds tend to \(q\).
+
+For the rate, write \(D=\min(T_0,r/C)\) and \(F=\beta^2/16\).
+For finite \({\cal L}_r(k)\) one has \(|u(t)|\le{\cal L}_r(k)Ct\)
+on \([0,D]\). The same estimate in \eqref{eq:error} gives
+\begin{equation}\label{eq:slope}
+ (c-q)I_G\ge F\min\left(D,\frac{\beta}{4C{\cal L}_r(k)}\right),
+\end{equation}
+where the fraction is \(+\infty\) if \({\cal L}_r(k)=0\).
+If the left side is strictly less than \(FD\), this implies
+\[
+ {\cal L}_r(k)\ge \frac{\beta^3}{64C I_G(c-q)} .
+\]
+The bound is automatic for infinite \({\cal L}_r(k)\).
+The linear feedback constructed in Theorem~\ref{thm:exact}
+gives a matching upper order bound, because
+\[
+ \|P_c\|\le\frac{c}{\lambda_{\min}(L_B)(c-q)}
+ \quad\text{and}\quad
+ {\cal L}_r(-B^\top P_c\,\cdot)=\|B^\top P_c\|.
+\]
+The matrix inequality follows from \(L_G\preceq q L_B\).
+For a fixed conjugacy, local balls map onto neighborhoods
+and norms at zero are comparable up to positive constants
+on sufficiently small balls, by differentiability of both
+maps. This transfers the lower growth bound to any fixed
+larger ball by restricting to a smaller one. The constructed
+upper bound transfers to any fixed ball, because
+\(\sup_{0<\|z\|\le r}\|\Phi(z)\|/\|z\|<\infty\).
+The neighborhood characterization transfers failure of
+equicontinuity as well.
+\end{proof}
+
+\section{The explicit planar seed}\label{sec:seed}
+
+Take
+\[
+ A=\begin{pmatrix}3&2\\4&3\end{pmatrix},\quad
+ B=\binom{1}{2},\quad G=\binom{1}{1},\quad
+ L_B=\diag(1/6,2/3),\quad L_G=I/6 .
+\]
+The eigenvalues of \(A\) are \(3\pm2\sqrt 2>0\), and direct
+multiplication verifies \eqref{eq:gramian}. The true values are
+\(U_c=3x_1^2+\tfrac34 x_2^2\) and \(U_d=3\|x\|^2\).
+Thus the exact optimum \(q\) is \(1\). At \(b=(1,1)\) the direction
+\(\xi=(1,-1)\) is tangent to \(U_d\) and
+\(DU_c(b)[\xi]=9/2\). Theorem~\ref{thm:shear} gives every
+radial supremum in \([1,\infty)\) by a change localized near
+this point, with the same gain and \(U_d\).
+
+For an explicit realization, put \(s=\|z\|^2\),
+\(R=(1+9s)/(1+s)\), \(\rho=R^2\), and
+\(h=8(R^3+R^2+R+1)/(1+s)\).
+Then \(s h=\rho^2-1\). Use
+\[
+ \Phi(z)=\frac{(\rho z_1,z_2)}{\sqrt{1+h z_1^2}},\qquad
+ \Psi(z)=\frac{(\rho^{-1}z_1,z_2)}
+               {\sqrt{1-(h/\rho^2) z_1^2}} .
+\]
+Both denominators are positive. Indeed the second squared
+denominator times \(\rho^2\) is \(1+h z_2^2\).
+Using \(s h=\rho^2-1\) shows that both maps preserve the
+radius. At the image under \(\Phi\), the second squared denominator
+is the reciprocal of the first, so the two diagonal factors
+cancel. The reverse composition follows by the same computation
+with reciprocal stretch. Both maps are smooth at zero by their
+formulas. For \(c=17/16\) the matrix \(P_c\) of
+Theorem~\ref{thm:exact} is \(\diag(102,51/26)\). The
+corresponding pulled-back feedback proves feasibility on
+every finite horizon for all stated disturbances.
+
+For nonzero \(z\) let \(a=\rho(s)^2 z_1^2/(\rho(s)^2 z_1^2+z_2^2)\)
+and \(b_0=s\rho'(s)/\rho(s)\). Differentiation along \(tz\) at
+\(t=1\) gives \(a'(1)=4b_0a(1-a)\), where \(a(t)\) uses
+\(\rho(t^2s)\) in place of \(\rho(s)\). The quotient is
+\[
+ \tfrac14+\tfrac34a+\tfrac32 b_0 a(1-a).
+\]
+The denominator of the radial quotient is \(6s>0\).
+Since \(b_0=16s/[(1+s)(1+9s)]\le1\), the quotient is
+bounded by \(35/32-\tfrac32(a-3/4)^2\).
+At \(z=(1,\sqrt{27})/\sqrt{84}\) one has \(a=3/4\)
+and \(b_0=1\). The radial derivatives there are \(35/16\)
+and \(2\). Thus the supremum is \(35/32\) and the
+explicit bound separates it by \(17/16<35/32\).
+
+Replacing \(\rho\) by \(R^{2m}\) for any positive integer \(m\)
+uses the smooth extension
+\(h_m=\frac{8}{1+s}\sum_{j=0}^{4m-1}R^j\).
+The inverse and norm identities apply with \(h_m,\rho_m\).
+Now \(0\le b_0\le m\) with equality at \(s=1/3\); every
+\(a\in[0,1]\) occurs on that circle by bijectivity.
+Maximizing the quadratic in \(a\) at \(a=1/2+1/(4m)\)
+gives \(3m/8+5/8+3/(32m)\), while the optimum remains \(1\).
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+\end{document}

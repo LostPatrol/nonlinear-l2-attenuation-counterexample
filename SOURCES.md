@@ -10,4 +10,4 @@ $$
 (\gamma_*)^2=\sup_{z\ne0}\frac{DV_c(z)[z]}{DV_d(z)[z]}.
 $$
 
-The display uses equivalent notation and excludes the origin, where the quotient is undefined. Equations (8), (16), and (17) specify the system and the two minimum-energy value functions. The comparison concerns the virtual-control output $u$ of the zero dynamics. A common factor in the two value-function normalizations cancels. See [the construction](COUNTEREXAMPLE.md).
+The display uses equivalent notation and excludes the origin, where the quotient is undefined. Equations (8), (16), and (17) specify the system and the two minimum-energy value functions. The comparison concerns the virtual-control output $u$ of the zero dynamics. A common factor in the two value-function normalizations cancels. See [the construction](paper/manuscript.pdf).

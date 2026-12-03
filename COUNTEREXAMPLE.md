@@ -1,9 +1,0 @@
-# Explicit construction
-
-Use a linear seed $\dot x=Ax+Bu+Gw$ with $A=((3,2),(4,3))$, $B=(1,2)^T$, and $G=(1,1)^T$. For its separate control and disturbance minimum-energy problems, the half-energy candidates are $U_c=3x_1^2+3x_2^2/4$ and $U_d=3(x_1^2+x_2^2)$. Completing the square gives a lower bound for every stabilizing trajectory and equality for the corresponding stabilizing linear feedback. In particular, the optimum is attained for each initial state.
-
-Let $s=\|z\|^2$ and $\rho(s)=((1+9s)/(1+s))^2$. Define $\Phi(z)$ by applying the diagonal stretch $(z_1,z_2)\mapsto(\rho(s)z_1,z_2)$ and rescaling to norm $\|z\|$. At the origin use the smooth continuation from the divisor $\sqrt{1+h(s)z_1^2}$, where $h(s)=(\rho(s)^2-1)/s$ has a removable singularity. The inverse uses the reciprocal stretch on each sphere. Push the linear dynamics back by this smooth change of state coordinates to define the nonlinear system. The input-output gain and both minimum energies are invariant under this pullback. The radial derivatives are evaluated in the $z$ coordinates.
-
-The feedback $u=-102x_1-(51/13)x_2$ has a stable zero-disturbance closed-loop matrix. With $P=\operatorname{diag}(102,51/26)$, $W=x^TPx$, and $c=17/16$, a square-completion certificate gives $\dot W+u^2-cw^2=-c(w-G^TPx/c)^2$. Integrating along zero-state trajectories yields the finite-horizon squared-gain bound. In the nonlinear coordinates the value functions are $U_c\circ\Phi$ and $U_d\circ\Phi$. Along the ray through $z_*=(1,\sqrt{27})/\sqrt{84}$ their scalar derivatives at unit ray parameter are $35/16$ and $2$. This gives the strict separation $17/16<35/32$.
-
-The scripts check the identities independently of numerical simulation. Analytic steps relating the identities to global trajectories and optimal values are part of the candidate proof. [Original target](SOURCES.md)

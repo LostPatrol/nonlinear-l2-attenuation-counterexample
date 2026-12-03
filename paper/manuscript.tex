@@ -1,0 +1,371 @@
+% Concise Systems & Control Letters research article in Elsevier's two-column layout.
+\documentclass[final,5p,times,twocolumn]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+
+\journal{Systems \& Control Letters}
+\hypersetup{pdftitle={Coordinate dependence of a radial prediction for nonlinear L2 attenuation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\diff}{\mathrm{d}}
+
+\begin{document}
+\begin{frontmatter}
+\title{Coordinate dependence of a radial prediction for nonlinear \(L^2\) attenuation}
+
+\begin{abstract}
+Conjecture~2 of Middleton, Lau and Braslavsky identifies the optimal
+squared \(L^2\) attenuation level with a supremum of radial derivatives
+of two minimum-energy stabilization values. We characterize when this
+prediction survives a smooth change of state coordinates. If the control
+value varies tangentially to a level set of the disturbance value, a
+change supported in an arbitrarily small neighborhood can realize every
+larger finite prediction while preserving the disturbance value and all
+feasible gains. Pointwise invariance for all differentiable value pairs
+is equivalent to ray preservation. A planar system gives the explicit
+separation \(17/16<35/32\). For systems smoothly conjugate to an
+antistable linear seed we give the exact feasible set and the endpoint
+obstruction for continuous static feedback. Approaching the optimal
+squared gain requires feedback slopes of inverse-gap order, and the
+ratio of the undifferentiated stabilization values gives the exact
+optimum when both channel Gramians are positive definite.
+\end{abstract}
+
+\begin{keyword}
+Disturbance attenuation \sep Nonlinear control \sep Coordinate changes
+\sep Minimum-energy stabilization \sep Feedback limitations
+\end{keyword}
+\end{frontmatter}
+
+\section{Introduction}
+
+Recent \(L^2\) performance methods use local storage certificates for
+small signals \citep{Lavaei2025}, incremental dissipativity for tracking
+and rejection \citep{Koelewijn2025}, discounted Hamilton--Jacobi--Isaacs
+synthesis \citep{Chen2026}, and data-driven finite-horizon dissipativity
+for parameter-varying systems \citep{Verhoek2024}.
+
+Middleton et al.~\citep[Eq.~(34), p.~2565]{MLBReport} proposed
+identifying the optimal squared gain of nonlinear zero dynamics
+from radial derivatives of two stabilization values.
+A state diffeomorphism preserves trajectories and costs, so an
+exact formula must survive a change of coordinates.
+
+We determine when the radial prediction is invariant and when
+a localized change realizes any larger finite prediction. For
+smooth conjugates of linear systems we establish the exact feasible
+set and quantify the feedback growth needed near its infimum.
+A planar seed illustrates both conclusions.
+
+\section{Gain, values and coordinate change}\label{sec:model}
+
+Consider
+\begin{equation}\label{eq:plant}
+ \dot x=f(x)+g(x)u+p(x)w,\qquad x\in\R^n,\quad u,w\in\R .
+\end{equation}
+The fields are smooth, and the reversed drift \(\dot x=-f(x)\)
+has a globally asymptotically stable origin. The gain output
+is the virtual control \(u=k(x)\) of the zero dynamics
+\citep[Eq.~(8)]{MLBReport}. A feedback is admissible if it is
+continuous, vanishes at zero, admits a global forward solution
+for each initial state and each measurable
+\(w\in L^2_{\rm loc}([0,\infty))\), and gives an undisturbed
+origin that is Lyapunov stable and globally attractive. Solutions
+are locally absolutely continuous and satisfy \eqref{eq:plant}
+almost everywhere. A nonnegative squared bound \(c\) is feasible
+if one such feedback satisfies
+\begin{equation}\label{eq:bound}
+ \int_0^T |u|^2\,\diff t \le c\int_0^T |w|^2\,\diff t,
+ \qquad T\ge0,
+\end{equation}
+on every trajectory from zero. Denote its infimum by \(c_*\).
+If there are multiple trajectories, the estimate is imposed on
+all of them. The infimum of the positive \(\gamma\) in the
+source convention gives \(c_*=\gamma_*^2\).
+
+Let \(V_c,V_d\) be the infima of \(\frac12\int_0^\infty |v|^2\,\diff t\)
+over globally stabilizing feedbacks for each isolated channel
+from the given state. This normalization matches the HJB equations
+(16) and (17) in \cite{MLBReport}. A common factor of two cancels
+from the proposed formula
+\begin{equation}\label{eq:conjecture}
+ c_*={\cal R}(V_c,V_d),\qquad
+ {\cal R}(V_c,V_d)=\sup_{x\ne0}
+        \frac{DV_c(x)[x]}{DV_d(x)[x]} .
+\end{equation}
+When \(V_d\) is positive definite, nonvanishing of the denominator
+off zero implies \(DV_d(x)[x]>0\). Along a ray the derivative of
+\(V_d(tx)\) has constant nonzero sign for \(t>0\), while the
+value tends to zero as \(t\downarrow0\).
+
+\begin{lemma}[Coordinate transport]\label{lem:transport}
+Under an origin-fixing smooth diffeomorphism \(x=\Phi(z)\), the
+feasible gain set is unchanged and the stabilization values become
+\(V_c\circ\Phi,V_d\circ\Phi\). The radial quotient in the \(z\)
+coordinates is the quotient evaluated at \(x=\Phi(z)\) in the
+direction \(D\Phi(z)z\).
+\end{lemma}
+\begin{proof}
+The pullback of each field uses \(D\Phi(z)^{-1}\). A smooth map and
+its inverse take locally absolutely continuous trajectories to
+trajectories of the same regularity by local Lipschitz continuity
+on compact ranges. The almost-everywhere chain rule yields
+inverse correspondences of solutions. The feedback \(k\circ\Phi\)
+produces the same input and output on corresponding trajectories.
+Existence, stability, attraction and the costs are preserved,
+and hence also the two infima. The chain rule for the values gives
+the last assertion.
+\end{proof}
+
+\section{A structural obstruction to radial prediction}
+
+\begin{theorem}[Ray-preserving transformations]\label{thm:mainRays}
+An origin-fixing smooth diffeomorphism preserves the pointwise
+radial quotient for all differentiable pairs at corresponding
+states where both denominators are nonzero if and only if it
+maps open rays onto open rays. Equivalently \(D\Phi(z)z\) is
+a positive multiple of \(\Phi(z)\) off zero.
+\end{theorem}
+\begin{proof}
+A nonzero scalar multiplying the direction cancels from the quotient.
+If \(x=\Phi(z)\) and \(v=D\Phi(z)z\) are independent, covectors
+with values \((1,1)\) and \((0,1)\) on \((x,v)\) give a
+counterexample using linear functions. Collinearity implies that
+\(\Phi(tz)/\|\Phi(tz)\|\) is constant along \(t>0\).
+The radial norm has a nonzero derivative, increasing from zero to
+infinity by invertibility and properness of a global homeomorphism.
+This gives both the positive multiplier and the entire target ray.
+Conversely differentiating a ray-preserving map gives collinearity.
+\end{proof}
+
+\begin{theorem}[Local manipulation and rigidity]\label{thm:mainShear}
+Let \(V_c,V_d\) be smooth and let \(DV_d(x)[x]>0\) off zero.
+If \(DV_c(x)\) annihilates \(\ker DV_d(x)\) at every nonzero
+state, then \({\cal R}\) is invariant under every smooth
+origin-fixing diffeomorphism for which the quotient is defined.
+Otherwise, choose \(b\ne0\) and
+\(\xi\in\ker DV_d(b)\) with \(DV_c(b)[\xi]>0\).
+There is a smooth family \(\Phi_t\) equal to the identity outside
+a compact subset of any prescribed neighborhood of \(b\) disjoint
+from zero. The family fixes \(b\), preserves \(V_d\), and realizes
+the pointwise quotient
+\begin{equation}\label{eq:tangent}
+ \frac{DV_c(b)[b]}{DV_d(b)[b]}+t\,DV_c(b)[\xi]
+\end{equation}
+at \(b\). If \({\cal R}\) is initially finite, each finite
+prediction at least as large as the initial value occurs in this
+family, \(t\ge0\). For the values of \eqref{eq:plant}, every
+feasible squared gain is preserved.
+\end{theorem}
+\begin{proof}
+In the first case \(DV_c(x)\) is a scalar multiple of \(DV_d(x)\).
+The quotient equals the scalar independently of direction where
+defined, so a diffeomorphism merely reindexes its values.
+
+In the second case take a constant skew-symmetric \(K\) with
+\(K\nabla V_d(b)=\xi\). Such \(K\) is obtained by taking
+\((\xi q^\top-q\xi^\top)/\|q\|^2\) with \(q=\nabla V_d(b)\).
+Choose a smooth bump \(\chi\) supported as stated with
+\(\chi(b)=1\). Use the flow of
+\[
+ X(x)=\chi(x)(V_d(x)-V_d(b))K\nabla V_d(x).
+\]
+It is complete because the field is smooth with compact support.
+The flow fixes \(b\) and preserves \(V_d\) by skew symmetry.
+At \(b\), \(DX(b)=\xi\otimes DV_d(b)\) has square zero.
+The variational equation gives \(D\Phi_t(b)=I+tDX(b)\).
+Lemma~\ref{lem:transport} now gives \eqref{eq:tangent}.
+The denominator stays positive. On a compact set containing the
+support, the quotient has a maximum continuous in \(t\), since
+the denominator is bounded away from zero there. The supremum
+outside that set is fixed. Thus the overall supremum is finite
+and continuous for finite \(t\), and it is unbounded above by
+\eqref{eq:tangent}. The intermediate value theorem gives each
+stated target. The gain claim follows from Lemma~\ref{lem:transport}.
+\end{proof}
+
+\section{Exact attenuation for smooth conjugates of linear systems}
+
+Let \(-A\) be Hurwitz in \(\dot x=Ax+Bu+Gw\), and put
+\begin{equation}\label{eq:gramianMain}
+ L_H=\int_0^\infty e^{-At}HH^\top e^{-A^\top t}\,\diff t,
+ \qquad H=B,G .
+\end{equation}
+Then \(AL_H+L_HA^\top=HH^\top\). The spectral threshold is
+the classical linear value \citep[Eq.~(3)]{MLBReport}.
+
+\begin{theorem}[Feasible bounds and endpoint]\label{thm:mainGain}
+If \(L_B\succ0\) and \(G\ne0\), the feasible squared bounds of
+the linear seed and of each smooth origin-fixing conjugate
+are exactly \((q,\infty)\), where
+\[
+ q=\lambda_{\max}(L_B^{-1/2}L_G L_B^{-1/2}) .
+\]
+If additionally \(L_G\succ0\), the exact intrinsic formula is
+\(c_*=\max_{x\ne0}V_c(x)/V_d(x)=q\). If \(L_B\) is singular,
+no globally stabilizing feedback is admissible. If \(L_B\succ0\)
+and \(G=0\), every nonnegative bound is feasible.
+\end{theorem}
+\begin{proof}
+For \(c>q\), take \(P=(L_B-L_G/c)^{-1}\) and \(u=-B^\top P x\).
+The Gramian identity with \(W=x^\top Px\) gives
+\[
+ \dot W+u^2-cw^2=-c(w-G^\top Px/c)^2.
+\]
+The unforced matrix \(M=A-BB^\top P\) is Hurwitz. Its Lyapunov
+identity has right-hand side
+\(-PBB^\top P-PGG^\top P/c\). An eigenvector with nonnegative
+real part would have \(B^\top Pv=0\), and hence
+be an eigenvector of \(A\) on the imaginary axis.
+Variation of constants gives a unique global trajectory for all
+stated disturbances. Integration of the storage identity proves
+\eqref{eq:bound}.
+
+For any feasible \(c\) and direction \(e\), put
+\(b(t)=e^\top e^{-At}B,\ d(t)=e^\top e^{-At}G\) and
+\(I_B=\|b\|_2^2,\ I_G=\|d\|_2^2\) on the half-line.
+Use compactly supported smooth inputs \(w_T=\eta_T d\), with
+\(0\le\eta_T\le1\), equal to one up to \(T\), and zero
+after \(T+1\). The trajectory from zero converges after
+the cutoff. The gain bound gives \(\|u_T\|_2^2\le c\|w_T\|_2^2\).
+Integration of \(\diff(e^\top e^{-At}x)/\diff t\) yields
+\(\langle b,u_T\rangle=-\langle d,w_T\rangle\).
+Cauchy--Schwarz and passage to the limit give \(I_G\le c I_B\),
+so \(c\ge q\).
+
+There is an \(e\in\ker(qL_B-L_G)\) with \(B^\top e\ne0\).
+Otherwise the Lyapunov equation implies \(G^\top e=0\) on
+that kernel and then makes the kernel invariant under
+\(A^\top\). This contradicts \(L_B\succ0\) by
+\eqref{eq:gramianMain}. For the resulting direction,
+\(I_G=qI_B\). Take any trajectory for the uncut input \(d\),
+with output \(u\). For \(T\ge S\), retain its trajectory
+up to \(S\) and continue from the reached state with the
+cutoff input. Global existence permits this concatenation.
+The preceding moment identity gives
+\begin{align}
+ \int_0^S |u+qb|^2\,\diff t
+ &\le c\|w_T\|_2^2-2q\langle d,w_T\rangle+q^2 I_B
+ \notag\\
+ &\longrightarrow (c-q)I_G .\label{eq:errorMain}
+\end{align}
+At \(c=q\) continuity would force \(u(0)=-qb(0)\ne0\),
+which contradicts \(k(0)=0\).
+
+For a channel with \(L_H\succ0\), completing the square
+in the single-channel problem gives the attained minimum
+\(U_H(x)=x^\top L_H^{-1}x/2\). The least \(c\) with
+\(L_G\preceq cL_B\) is also the least \(c\) with
+\(L_B^{-1}\preceq cL_G^{-1}\), which gives the value ratio.
+If \(L_B\) is singular, a nonzero \(e\in\ker L_B\) makes
+\(e^\top e^{-At}x(t)\) constant on every undisturbed trajectory,
+precluding attraction from \(x(0)=e\). If \(G=0\), the
+stabilizer \(u=-B^\top L_B^{-1}x\) gives zero output from
+zero state. Lemma~\ref{lem:transport} transfers all claims.
+The Supplement gives the full trajectory and value calculations.
+\end{proof}
+
+\begin{theorem}[Sharp growth of feedback slopes]\label{thm:mainSlope}
+Under \(L_B\succ0\), \(G\ne0\), no sequence of continuous feedbacks
+achieving bounds \(c\downarrow q\) is equicontinuous at zero.
+For any fixed \(r>0\), the smallest possible
+\[
+ {\cal L}_r(k)=\sup_{0<\|x\|\le r}|k(x)|/\|x\|
+\]
+in the sense of an infimum over feasible feedbacks at \(c\)
+is of order \((c-q)^{-1}\). These conclusions hold in each
+fixed smooth origin-fixing conjugate.
+\end{theorem}
+\begin{proof}
+Let \(\beta=q|b(0)|>0\) and choose \(T_0>0\) so that
+\(q|b(t)|\ge\beta/2\) for \(t\le T_0\). For \(c\) in a
+fixed bounded interval above \(q\), variation of constants and
+\eqref{eq:bound} give \(\|x(t)\|\le Ct\) for the uncut input
+on this interval. Indeed \(d\) is bounded and Cauchy--Schwarz
+gives \(\int_0^t|u|\le\sqrt{t}\sqrt{c}\|d\|_{L^2(0,t)}\).
+Equicontinuity would imply \(|u|\le\beta/4\) on a common
+time interval of positive length, violating \eqref{eq:errorMain}
+as \(c\downarrow q\).
+
+For finite \({\cal L}_r(k)\), the same argument gives
+\[
+ (c-q)I_G\ge\frac{\beta^2}{16}
+ \min\left(T_0,\frac rC,\frac{\beta}{4C{\cal L}_r(k)}\right).
+\]
+The fraction is \(+\infty\) at zero slope. For small \(c-q>0\)
+this yields the inverse-gap lower order.
+The controller of Theorem~\ref{thm:mainGain} gives the
+matching upper order because
+\(\|P\|\le c/[\lambda_{\min}(L_B)(c-q)]\).
+Under a fixed smooth conjugacy, norms near zero are comparable
+and neighborhoods correspond, so both estimates and the
+failure of equicontinuity transfer.
+\end{proof}
+
+\section{An explicit planar separation}
+
+Take
+\[
+ \begin{gathered}
+ A=\begin{pmatrix}3&2\\4&3\end{pmatrix},\quad
+ B=\binom{1}{2},\quad G=\binom{1}{1},\\
+ L_B=\diag(1/6,2/3),\quad L_G=I/6 .
+ \end{gathered}
+\]
+The Gramian identities hold and \(c_*=1\). The values are
+\(U_c(x)=3x_1^2+\tfrac34x_2^2\) and \(U_d(x)=3\|x\|^2\).
+At \(b=(1,1)\), the vector \((1,-1)\) is tangent to the
+disturbance level set and has control value derivative \(9/2\).
+Theorem~\ref{thm:mainShear} realizes every radial prediction
+in \([1,\infty)\) with the same gain and the same \(U_d\).
+Among radius-preserving planar maps, universal preservation of
+the radial supremum for all rotations of this seed characterizes
+orthogonal linear maps, as shown in the Supplement.
+
+An exact two-dimensional witness is obtained by writing
+\(s=\|z\|^2\), \(R=(1+9s)/(1+s)\), \(\rho=R^2\) and
+\(h=8(R^3+R^2+R+1)/(1+s)\). Then
+\[
+ \Phi(z)=\frac{(\rho z_1,z_2)}{\sqrt{1+h z_1^2}}
+\]
+is a global radius-preserving diffeomorphism. The identity
+\(s h=\rho^2-1\) gives its inverse by replacing \(\rho\)
+with \(\rho^{-1}\) and \(h\) with \(-h/\rho^2\).
+At \(z=(1,\sqrt{27})/\sqrt{84}\) the pulled-back radial
+derivatives are \(35/16\) and \(2\).
+The supremum is \(35/32\). The feedback associated with
+\(P=\diag(102,51/26)\) gives the certified squared bound
+\(17/16\). Thus \eqref{eq:conjecture} fails even with
+globally well-posed smooth feedback and a positive denominator
+at every nonzero state.
+
+\section{Conclusion}
+
+The tangential component introduced by a state map controls the
+change in the radial prediction at fixed feasible gains. On the
+linear conjugacy class, the inverse-gap law quantifies the cost of
+approaching the optimum. The value ratio recovers that optimum
+when both channel Gramians are positive definite.
+
+\paragraph{Proof and reproducibility}
+
+Lean verifies the explicit planar refutation and planar transport of
+feasible gains and stabilization costs, using global well-posed
+Carathéodory solutions. It checks radial invariance under parallel
+derivative transport and the quotient for a prescribed tangent
+shear. The Supplement proves the localized flow construction and
+the general threshold and slope results. The source and build
+logs accompany the manuscript.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+
+OpenAI Codex assisted with literature discovery, derivations,
+drafting and preparation of the Lean verification code.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+\end{document}

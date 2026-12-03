@@ -1,2 +1,1 @@
-# Dependencies used to reproduce this snapshot.
 sympy==1.14.0

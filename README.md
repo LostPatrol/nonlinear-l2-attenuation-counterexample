@@ -5,6 +5,8 @@ A smooth coordinate change can preserve the achievable disturbance attenuation w
 - [Paper PDF](paper/manuscript.pdf) and [TeX source](paper/manuscript.tex)
 - [Supplement PDF](paper/supplement.pdf) and [TeX source](paper/supplement.tex)
 
+The manuscript and supplements are available to read and download. The code uses the MIT License. [License scope and prior permissions](LICENSE-SCOPE.md)
+
 ## Reproduce the checks
 
 Run from the repository root with Python 3.13 and assertions enabled. Use a fresh virtual environment.
